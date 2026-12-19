@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jamabandi.Legal</title>
+<meta name="claude:search" content="A bilingual English and Hindi landing page for buying land in Una, Himachal Pradesh directly from the owner: residential and industrial plots from 1 to 22 kanal. Visitors filter plot listings by use and size, convert kanal, marla, bigha and biswa with a cost estimator, and send an enquiry over WhatsApp. Deodar-green illustrated mountain hero with a sample jamabandi record card, sticky navigation and an FAQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#FBFAF6,#0A1611);
+  --surface:light-dark(#FFFFFF,#11221A);
+  --soft:light-dark(#F1F3EC,#0F1D17);
+  --ink:light-dark(#0F231A,#E7F0EA);
+  --muted:light-dark(#52645A,#9AB0A4);
+  --line:light-dark(#E1E5DB,#22362B);
+  --deep:light-dark(#123B2C,#0F3325);
+  --deep2:light-dark(#1C5A42,#17513B);
+  --on-deep:#EEF6F0;
+  --accent:light-dark(#D3203A,#FF5C70);
+  --on-accent:light-dark(#FFFFFF,#22050A);
+  --ok:light-dark(#1E7047,#7FD9A6);
+  --ok-bg:light-dark(#DDF0E4,#183626);
+  --warn:light-dark(#8A5A00,#F2C76B);
+  --warn-bg:light-dark(#FAEBC4,#3A2F10);
+  --shadow:0 1px 2px rgb(0 0 0/.05),0 12px 32px -12px rgb(16 40 28/.22);
+  --r:18px;
+  --f-display:"Poppins","Hind",system-ui,sans-serif;
+  --f-body:"Hind","Noto Sans Devanagari",system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.kicker{font-size:15px;font-weight:600;color:var(--accent)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font:600 16px var(--f-body);text-decoration:none;border:0;border-radius:999px;padding:12px 24px;cursor:pointer;background:var(--accent);color:var(--on-accent);transition:transform .18s,box-shadow .18s,filter .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--accent)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px currentColor,0 10px 24px -14px currentColor}
+.btn.sm{min-height:44px;padding:9px 18px;font-size:15px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.hdr.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -18px rgb(0 0 0/.35)}
+.hdr .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.brand{font:800 21px var(--f-display);letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.brand i{margin-right:9px;width:30px;height:30px;border-radius:9px;background:var(--deep);display:grid;place-items:center;flex:none}
+.brand i svg{width:20px;height:20px}
+.brand span{color:var(--accent)}
+.nav{display:flex;gap:4px;margin-inline:auto}
+.nav a{position:relative;text-decoration:none;font-weight:500;font-size:15.5px;color:var(--muted);padding:8px 12px;border-radius:999px;transition:color .15s,background .15s}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+.nav a.on{color:var(--ink);background:var(--soft)}
+.nav a.on::after{content:"";position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent)}
+.hdr-actions{display:flex;gap:10px;align-items:center;margin-left:auto}
+.nav + .hdr-actions{margin-left:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.seg button{font:600 14px var(--f-body);border:0;background:transparent;color:var(--muted);padding:6px 12px;min-height:36px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--deep);color:var(--on-deep)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;place-items:center}
+.menu-btn svg{width:22px;height:22px}
+.mnav{display:none}
+
+/* hero */
+.hero{position:relative;background:var(--deep);color:var(--on-deep);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 70% at 78% 18%,rgb(255 236 200/.22),transparent 60%),linear-gradient(180deg,#0E3526 0%,var(--deep) 55%,var(--deep2) 100%)}
+.scene{position:absolute;inset:auto 0 0 0;height:clamp(170px,26vw,360px);z-index:-1;pointer-events:none}
+.scene svg{position:absolute;left:0;bottom:0;width:100%;height:100%;will-change:transform}
+.sun{position:absolute;right:8%;top:6%;width:min(380px,50vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgb(255 220 160/.35) 0%,rgb(255 200 120/.12) 40%,transparent 70%);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(40px,7vw,88px) clamp(170px,22vw,300px)}
+.hero h1{font-weight:800;font-size:clamp(2.3rem,5.4vw,4.2rem);line-height:1.04}
+.hero h1 em{font-style:normal;display:block;color:#FFD9A0}
+.hi-line{font:600 clamp(1.15rem,2.3vw,1.55rem) var(--f-body);margin-top:16px;opacity:.92}
+.lede{max-width:54ch;margin-top:18px;font-size:18px;opacity:.85}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .btn{background:#fff;color:var(--deep)}
+.hero .btn:hover{box-shadow:0 12px 28px -10px rgb(0 0 0/.5)}
+.hero .btn.accent{background:#E8344D;color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff}
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.proof span{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:6px 14px 6px 10px;border-radius:999px;background:rgb(255 255 255/.1)}
+.proof span::before{content:"";width:16px;height:16px;border-radius:50%;background:#7FD9A6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23123B2C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;flex:none}
+
+/* record card */
+.record{background:var(--surface);color:var(--ink);border-radius:var(--r);box-shadow:0 30px 60px -24px rgb(0 0 0/.55);overflow:hidden;transform:rotate(1.2deg);transition:transform .4s}
+.record:hover{transform:rotate(0) translateY(-4px)}
+.record-top{background:linear-gradient(90deg,var(--deep),var(--deep2));color:var(--on-deep);padding:14px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.record-top .t{font-weight:600;font-size:15px}
+.tag-sample{font-size:12.5px;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:1px 10px;opacity:.9}
+.record dl{margin:0;padding:6px 20px 4px}
+.record .row{display:grid;grid-template-columns:9.5rem 1fr;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.record .row:last-child{border-bottom:0}
+.record dt{color:var(--muted);font-size:14.5px}
+.record dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.record .foot{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 18px;border-top:1px solid var(--line);background:var(--soft)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.js .record .row,.js .record .pill{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.js .record.live .row,.js .record.live .pill{opacity:1;transform:none}
+.scan{height:3px;background:linear-gradient(90deg,transparent,#7FD9A6,transparent);background-size:40% 100%;background-repeat:no-repeat;animation:scan 1.6s linear infinite}
+.record.done .scan{animation:none;background:var(--ok);opacity:.6}
+@keyframes scan{from{background-position:-40% 0}to{background-position:140% 0}}
+
+/* sections */
+section{padding-block:clamp(56px,8vw,96px)}
+.sec-head{max-width:66ch;margin-bottom:36px}
+.sec-head h2,.split h2{font-weight:800;font-size:clamp(1.9rem,3.8vw,2.8rem);margin-top:8px}
+.sec-head p{margin-top:14px;color:var(--muted)}
+.band{background:var(--soft)}
+
+/* benefits */
+.benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.benefit{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
+.benefit:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.benefit .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--ok-bg);color:var(--ok)}
+.benefit .ic svg{width:26px;height:26px}
+.benefit .k{font-size:14px;font-weight:600;color:var(--accent)}
+.benefit h3{font-size:1.2rem;font-weight:700}
+.benefit p{color:var(--muted);font-size:16px}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:24px;right:24px;top:23px;height:3px;border-radius:3px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:24px;top:23px;height:3px;border-radius:3px;background:var(--accent);width:calc((100% - 48px) * var(--p,0));transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.steps li{counter-increment:s;position:relative;z-index:1;display:flex;flex-direction:column;gap:8px}
+.steps li::before{content:counter(s);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 18px var(--f-display);background:var(--surface);color:var(--muted);border:3px solid var(--line);transition:background .4s,color .4s,border-color .4s,transform .4s}
+.steps li.on::before{background:var(--accent);color:var(--on-accent);border-color:var(--accent);transform:scale(1.06)}
+.steps .lbl{font-size:13.5px;font-weight:600;color:var(--muted);margin-top:6px}
+.steps h3{font-size:1.12rem;font-weight:700}
+.steps p{font-size:15.5px;color:var(--muted)}
+
+/* rates */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px var(--f-body);min-height:40px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input,textarea{font:400 16px var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;width:100%;min-height:48px;transition:border-color .15s,box-shadow .15s}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--deep2);box-shadow:0 0 0 4px color-mix(in srgb,var(--deep2) 22%,transparent)}
+.sort{width:auto;min-width:12rem;background:var(--surface)}
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.size-f{min-width:220px}
+.size-f input{padding:0;min-height:32px;border:0;background:none;accent-color:var(--accent)}
+.size-f input:focus{box-shadow:none}
+.plots-cap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14.5px;color:var(--muted);margin-bottom:16px}
+.plots-cap b{margin-left:auto;color:var(--ink)}
+.tag-sample.y,.plots-cap .tag-sample{color:var(--warn);background:var(--warn-bg);border-color:transparent}
+.plots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.plot{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;animation:fadeUp .4s both;transition:transform .25s,box-shadow .25s}
+.plot:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.plot .map{position:relative;height:96px;background:var(--soft);overflow:hidden}
+.plot .map svg{position:absolute;inset:0;width:100%;height:100%}
+.plot .use{position:absolute;left:12px;top:12px;font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--surface);color:var(--deep2)}
+.plot.ind .use{color:var(--warn)}
+.plot .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.plot h3{font-size:1.15rem;font-weight:700}
+.plot .loc{font-size:14.5px;color:var(--muted);margin-top:2px}
+.plot .size{font:800 1.9rem var(--f-display);letter-spacing:-.02em;line-height:1}
+.plot .size small{display:block;font:500 14px var(--f-body);color:var(--muted);letter-spacing:0;margin-top:6px}
+.plot dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding-block:10px;border-block:1px dashed var(--line)}
+.plot dt{font-size:13px;color:var(--muted)}
+.plot dd{margin:0;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.plot .btn{margin-top:auto;width:100%}
+.empty{grid-column:1/-1;color:var(--muted);padding:24px;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
+.tbl-note{margin-top:14px;font-size:14.5px;color:var(--muted);max-width:80ch}
+.tbl-note a{color:var(--accent);font-weight:600}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,28px)}
+.panel.dark{background:var(--deep);color:var(--on-deep);border-color:transparent}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fields .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:600}
+.conv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.conv div{background:rgb(255 255 255/.08);border-radius:14px;padding:12px 14px}
+.conv b{display:block;font:700 1.25rem var(--f-display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.conv span{font-size:14px;opacity:.8}
+.est{margin-top:18px;padding-top:18px;border-top:1px solid rgb(255 255 255/.16)}
+.est .big{font:800 clamp(1.7rem,3.6vw,2.4rem) var(--f-display);color:#FFD9A0;margin-top:4px;font-variant-numeric:tabular-nums}
+.est p{font-size:14.5px;opacity:.8;margin-top:6px}
+
+/* owners / form */
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,56px);align-items:start}
+.checks{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:14px}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.checks li::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--ok-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%231E7047' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
+form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(20px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+form .full{grid-column:1/-1}
+textarea{min-height:96px;resize:vertical}
+.err{font-size:13.5px;font-weight:500;color:var(--accent);min-height:0}
+input[aria-invalid="true"]{border-color:var(--accent)}
+.preview{grid-column:1/-1;background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px}
+.preview .h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.preview .h::before{content:"";width:8px;height:8px;border-radius:50%;background:#25D366}
+.preview pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.out .actions{display:flex;gap:10px;flex-wrap:wrap}
+.form-note{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.wa-btn{background:#1FA855;color:#fff}
+.wa-btn:hover{box-shadow:0 10px 24px -10px #1FA855}
+
+/* faq */
+.faq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,56px);align-items:start}
+.faq-search{margin-top:20px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 20px;margin-bottom:10px;transition:box-shadow .2s,border-color .2s}
+details[open]{box-shadow:var(--shadow);border-color:transparent}
+summary{cursor:pointer;font:600 1.1rem var(--f-display);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23D3203A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/60% no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(180deg)}
+details p{padding-bottom:16px;color:var(--muted);max-width:68ch;animation:fadeUp .3s}
+.no-faq{color:var(--muted)}
+
+/* footer */
+footer{background:var(--deep);color:var(--on-deep)}
+footer .wrap{padding-block:44px 56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:start;font-size:15px}
+footer p{opacity:.8;max-width:70ch}
+footer .brand i{background:rgb(255 255 255/.12)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.fnav a{text-decoration:none;opacity:.85}
+.fnav a:hover{opacity:1;text-decoration:underline}
+
+/* floating */
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fab a,.fab button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 12px 28px -10px rgb(0 0 0/.45);transition:transform .2s,opacity .2s}
+.fab a:hover,.fab button:hover{transform:scale(1.07)}
+.fab .wa{background:#1FA855;color:#fff}
+.fab .top{width:44px;height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.fab .top.off{opacity:0;pointer-events:none;transform:translateY(10px)}
+.fab svg{width:26px;height:26px}
+.fab .top svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1080px){
+  .nav{display:none}
+  .menu-btn{display:grid}
+  .nav + .hdr-actions{margin-left:auto}
+  .mnav{display:block;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgb(0 0 0/.4);padding:8px clamp(16px,4vw,32px) 16px;transform-origin:top;transition:opacity .2s,transform .2s}
+  .mnav[hidden]{display:block!important;opacity:0;transform:scaleY(.96);pointer-events:none;visibility:hidden}
+  .mnav a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:600;font-size:17px;border-bottom:1px solid var(--line)}
+  .mnav a:last-child{border-bottom:0}
+}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .record{transform:none;max-width:560px}
+  .benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr;gap:22px}
+  .steps::before{left:22.5px;right:auto;top:24px;bottom:24px;width:3px;height:auto}
+  .steps::after{left:22.5px;top:24px;width:3px;height:calc((100% - 48px) * var(--p,0));transition:height .8s cubic-bezier(.2,.7,.2,1)}
+  .steps li{display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:start}
+  .steps li::before{grid-row:span 3}
+  .steps .lbl{margin-top:0}
+  .split,.calc,.faq-wrap{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  body{font-size:16.5px}
+  .hdr .wa-top{display:none}
+  .seg button{padding:6px 10px}
+  .benefits{grid-template-columns:1fr}
+    form,.fields{grid-template-columns:1fr}
+  .conv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .record .row{grid-template-columns:1fr;gap:2px}
+  footer .wrap{grid-template-columns:1fr}
+  .brand{font-size:19px}
+  .brand i{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .record .row,.js .record .pill{opacity:1;transform:none}
+  .scene svg{transform:none!important}
+}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Jamabandi.Legal home"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19l6-9 3.5 5L15 9l7 10z" fill="#EEF6F0"/><path d="M15 9l2 3h-4z" fill="#fff"/></svg></i>Jamabandi<span>.</span>Legal</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#why" data-hi="क्यों">Why direct</a>
+      <a href="#how" data-hi="प्रक्रिया">Process</a>
+      <a href="#plots" data-hi="प्लॉट">Plots</a>
+      <a href="#calc" data-hi="कैलकुलेटर">Calculator</a>
+      <a href="#enquire-sec" data-hi="पूछताछ">Enquire</a>
+      <a href="#faq" data-hi="सवाल">FAQ</a>
+    </nav>
+    <div class="hdr-actions">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-hi" aria-pressed="false" lang="hi">हिन्दी</button>
+      </div>
+      <a class="btn sm wa-btn wa-top wa-link" href="#enquire" data-hi="व्हाट्सऐप करें">WhatsApp us</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path id="menu-ic" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Sections" hidden>
+    <a href="#why" data-hi="हमसे सीधे क्यों खरीदें">Why buy from us</a>
+    <a href="#how" data-hi="प्रक्रिया">The process</a>
+    <a href="#plots" data-hi="ऊना में प्लॉट">Plots in Una</a>
+    <a href="#calc" data-hi="नाप और कीमत कैलकुलेटर">Area and cost calculator</a>
+    <a href="#enquire-sec" data-hi="प्लॉट के बारे में पूछें">Ask about a plot</a>
+    <a href="#faq" data-hi="सवाल-जवाब">Questions</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="scene" aria-hidden="true">
+      <svg data-depth="0.08" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 260 L120 170 L190 210 L300 90 L380 150 L470 60 L560 160 L650 110 L760 190 L880 70 L980 150 L1080 100 L1180 180 L1300 80 L1440 170 L1440 400 L0 400Z" fill="#3E6B5A" opacity=".55"/>
+        <path d="M300 90 L340 120 L320 118 L300 132 L282 116 L262 120Z M470 60 L515 105 L490 100 L470 115 L450 98 L428 102Z M880 70 L925 112 L900 108 L880 122 L860 106 L838 110Z M1300 80 L1345 122 L1318 116 L1300 130 L1282 115 L1258 120Z" fill="#F4F7F2" opacity=".85"/>
+      </svg>
+      <svg data-depth="0.16" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 300 L140 220 L260 270 L400 190 L520 250 L660 200 L800 270 L940 210 L1080 260 L1220 200 L1340 250 L1440 230 L1440 400 L0 400Z" fill="#245E47"/>
+        <g fill="none" stroke="#3D7A5E" stroke-width="2" opacity=".7"><path d="M420 262 Q520 250 620 268"/><path d="M400 282 Q520 270 640 290"/><path d="M380 302 Q520 292 660 312"/><path d="M960 262 Q1060 250 1160 266"/><path d="M940 284 Q1060 272 1180 288"/></g>
+      </svg>
+      <svg data-depth="0.26" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 340 L180 290 L320 330 L480 280 L640 336 L800 296 L960 340 L1120 300 L1280 334 L1440 300 L1440 400 L0 400Z" fill="#0F3325"/>
+        <g fill="#0B281D" id="trees"></g>
+        <g transform="translate(1010 300)"><rect x="0" y="10" width="44" height="26" fill="#F1E3C8"/><path d="M-6 12 L22 -8 L50 12Z" fill="#C93A3A"/><rect x="17" y="20" width="10" height="16" fill="#5A3B22"/></g>
+      </svg>
+    </div>
+    <div class="wrap">
+      <div>
+        <h1 class="rv"><span data-hi="ऊना, हिमाचल में ज़मीन खरीदें">Buy Land in Una, Himachal</span> <em data-hi="सीधे मालिक से।">directly from the owner.</em></h1>
+        <p class="hi-line rv" style="--d:.08s" lang="hi">ऊना में रिहायशी और औद्योगिक प्लॉट, 1 से 22 कनाल।</p>
+        <p class="lede rv" style="--d:.14s" data-hi="ऊना ज़िले में घर और उद्योग के लिए हमारे अपने प्लॉट, 1 कनाल से 22 कनाल तक। आप सीधे उसी से बात करते हैं जिसके नाम जमाबंदी है। पैसा देने से पहले फर्द (जमाबंदी की नकल), अक्स (खेत का नक्शा), तत्मीमा और इंतकाल की जाँच कीजिए।">Our own plots for homes and industry in Una district, from 1 kanal to 22 kanal. You deal directly with the person whose name is on the jamabandi. Check the fard (the certified copy of the record), the aks (the field map), the tatima and the mutation before a rupee changes hands.</p>
+        <div class="cta-row rv" style="--d:.26s">
+          <a class="btn" href="#plots" data-hi="उपलब्ध प्लॉट देखें">See available plots</a>
+          <a class="btn ghost" href="#enquire-sec" data-hi="प्लॉट के बारे में पूछें">Ask about a plot</a>
+        </div>
+        <div class="proof rv" style="--d:.32s">
+          <span data-hi="0 दलाली">0 brokerage</span>
+          <span data-hi="1 से 22 कनाल">1 to 22 kanal</span>
+          <span data-hi="रिहायशी और औद्योगिक">Residential and industrial</span>
+          <span data-hi="धारा 118 की जानकारी">Section 118 guidance</span>
+        </div>
+      </div>
+
+      <aside class="record rv" style="--d:.2s" id="record" aria-label="Sample land record">
+        <div class="record-top">
+          <span class="t" data-hi="जमाबंदी · अधिकार अभिलेख">Jamabandi · Record of Rights</span>
+          <span class="tag-sample" data-hi="नमूना">Sample</span>
+        </div>
+        <div class="scan" aria-hidden="true"></div>
+        <dl>
+          <div class="row"><dt data-hi="मौजा / गाँव">Mauza / Village</dt><dd>Sample Gram, Tehsil Una</dd></div>
+          <div class="row"><dt data-hi="खाता / खतौनी">Khata / Khatauni</dt><dd>24 / 31</dd></div>
+          <div class="row"><dt data-hi="खसरा नं.">Khasra no.</dt><dd>118/2</dd></div>
+          <div class="row"><dt data-hi="रकबा (कनाल-मरला)">Area (kanal-marla)</dt><dd>4-10</dd></div>
+          <div class="row"><dt data-hi="मालिक">Owner (Malik)</dt><dd>Name as on record</dd></div>
+        </dl>
+        <div class="foot">
+          <span class="pill" data-hi="इंतकाल दर्ज">Mutation recorded</span>
+          <span class="pill" data-hi="मालिक से मिलान">Owner ID matched</span>
+          <span class="pill warn" data-hi="धारा 118 जाँचें">Check Section 118</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker" data-hi="हमसे सीधे क्यों खरीदें">Why buy from us</p>
+        <h2 data-hi="बीच में कोई नहीं। सीधे मालिक से।">No one in between. You buy from the owner.</h2>
+      </div>
+      <div class="benefits">
+        <div class="benefit rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M13 11c0 3-2 4-4 4l5 3"/><path d="M5 5l14 14"/></svg></div><span class="k" data-hi="दलाली">Brokerage</span><h3 data-hi="कोई कमीशन नहीं">No commission</h3><p data-hi="जो पैसा दलाल को जाता, वह आपकी जेब में रहता है।">What would go to a broker stays in your pocket.</p></div>
+        <div class="benefit rv" style="--d:.08s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg></div><span class="k" data-hi="जानकारी">Facts</span><h3 data-hi="ज़मीन की सही बात">The real story of the land</h3><p data-hi="रास्ता, पानी, बिजली और सीमा के बारे में सीधे हमसे पूछिए।">Ask us directly about the road, water, power and boundaries.</p></div>
+        <div class="benefit rv" style="--d:.16s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></div><span class="k" data-hi="रिकॉर्ड">Records</span><h3 data-hi="पहले कागज़, फिर पैसा">Papers first, money second</h3><p data-hi="हर प्लॉट की जमाबंदी, तत्मीमा और इंतकाल पहले देखिए, फिर ही बयाना दीजिए।">See the jamabandi, tatima and mutation for every plot before any advance.</p></div>
+        <div class="benefit rv" style="--d:.24s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 8h16M7 8l-3 6a3 3 0 006 0zM17 8l-3 6a3 3 0 006 0z"/></svg></div><span class="k" data-hi="कानून">Law</span><h3 data-hi="धारा 118 पहले">Section 118 up front</h3><p data-hi="खरीदने के नियम पहले जान लीजिए। कृषक या गैर-हिमाचली खरीदार को मदद चाहिए तो हमारी टीम रास्ता दिखाती है।">Know the rules about buying. If you need help as an agriculturist or a non-Himachali buyer, our team shows the way.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="band">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker" data-hi="प्रक्रिया">The process</p>
+        <h2 data-hi="मालिक से रजिस्ट्री तक, पाँच कदम">Five steps from first call to registry</h2>
+      </div>
+      <ol class="steps" id="steps">
+        <li><span class="lbl" data-hi="चरण 1">Step 1</span><h3 data-hi="प्लॉट चुनिए">Choose a plot</h3><p data-hi="ऊना में इलाका, उपयोग और 1 से 22 कनाल तक का साइज़ चुनिए।">Pick a village in Una, the use and a size from 1 to 22 kanal.</p></li>
+        <li><span class="lbl" data-hi="चरण 2">Step 2</span><h3 data-hi="रिकॉर्ड जाँचिए">Verify the record</h3><p data-hi="जमाबंदी, खसरा, तत्मीमा और इंतकाल का मिलान कीजिए।">Match jamabandi, khasra, tatima and mutation with the owner's ID.</p></li>
+        <li><span class="lbl" data-hi="चरण 3">Step 3</span><h3 data-hi="मौके पर आइए">Visit the site</h3><p data-hi="मौके पर जाइए, सीमा देखिए, दाम और शर्तें तय कीजिए।">Visit the site, walk the boundary, agree price and terms.</p></li>
+        <li><span class="lbl" data-hi="चरण 4">Step 4</span><h3 data-hi="अनुमति और कानूनी जाँच">Permissions and legal check</h3><p data-hi="ज़रूरत हो तो धारा 118 की अनुमति और वकील की राय लीजिए।">Where needed, get Section 118 permission and a lawyer's opinion.</p></li>
+        <li><span class="lbl" data-hi="चरण 5">Step 5</span><h3 data-hi="रजिस्ट्री और इंतकाल">Registry and mutation</h3><p data-hi="रजिस्ट्री कराइए, फिर इंतकाल अपने नाम चढ़वाइए।">Register the sale, then get the mutation entered in your name.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="plots">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker" data-hi="ऊना में उपलब्ध ज़मीन">Land available in Una</p>
+        <h2 data-hi="1 से 22 कनाल तक, घर या उद्योग के लिए">Plots from 1 to 22 kanal, for homes or industry</h2>
+        <p data-hi="उपयोग और साइज़ चुनिए। किसी प्लॉट पर 'पूछताछ करें' दबाइए, फ़ॉर्म अपने आप भर जाएगा।">Pick a use and a size. Press Enquire on a plot and the form fills itself in.</p>
+      </div>
+      <div class="toolbar rv">
+        <div class="chips" id="chips" role="group" aria-label="Filter by use"></div>
+        <div class="tools">
+          <label class="size-f"><span><span data-hi="साइज़">Size</span>: <b id="size-lbl"></b></span><input id="size-max" type="range" min="1" max="22" step="1" value="22" aria-label="Largest plot size in kanal"></label>
+          <label style="flex-direction:row;align-items:center;gap:10px"><span data-hi="क्रम">Sort</span>
+            <select class="sort" id="sort">
+              <option value="small" data-hi="छोटे प्लॉट पहले">Smallest first</option>
+              <option value="large" data-hi="बड़े प्लॉट पहले">Largest first</option>
+              <option value="price" data-hi="कम भाव पहले">Lowest rate first</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="plots-cap rv"><span class="tag-sample" data-hi="नमूना">Sample</span> <span data-hi="भाव ₹5 लाख से ₹8 लाख प्रति मरला। नीचे के प्लॉट नमूना हैं, असली प्लॉट आने पर बदले जाएँगे।">Rates run from ₹5 lakh to ₹8 lakh per marla. The plots below are samples until the real ones are added.</span> <b id="count"></b></p>
+      <div class="plots" id="plots-body" aria-live="polite"></div>
+      <p class="tbl-note"><span data-hi="भाव सड़क, अनुमति और ज़मीन की किस्म के हिसाब से बदलते हैं। सरकारी सर्किल रेट यहाँ देखें:">Rates change with road access, permissions and land class. Check the official circle rate here:</span> <a href="http://admis.hp.nic.in/circlerate" target="_blank" rel="noopener" data-hi="एकीकृत भू-अभिलेख पोर्टल">Integrated Land Records portal</a></p>
+    </div>
+  </section>
+
+  <section id="calc" class="band">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="kicker" data-hi="नाप और कीमत">Area and cost</p>
+        <h2 data-hi="रकबा बदलिए, अंदाज़न कीमत देखिए">Convert the area, see a rough price</h2>
+        <p data-hi="रिकॉर्ड में लिखा रकबा डालिए। हम उसे दूसरी इकाइयों में बदलकर ऊना के ₹5 से ₹8 लाख प्रति मरला के भाव से अंदाज़न कीमत दिखाते हैं।">Type the area written in the record. We convert it to the other units and give a rough price at Una rates of ₹5 lakh to ₹8 lakh per marla.</p>
+      </div>
+      <div class="calc">
+        <div class="panel rv">
+          <div class="fields">
+            <label><span data-hi="रकबा">Area</span><input id="c-area" type="number" inputmode="decimal" min="0" step="any" value="1"></label>
+            <label><span data-hi="इकाई">Unit</span><select id="c-unit"></select></label>
+            <label class="full"><span data-hi="भाव">Rate per marla</span><select id="c-place"></select></label>
+          </div>
+        </div>
+        <div class="panel dark rv" style="--d:.08s" aria-live="polite">
+          <div class="conv" id="conv"></div>
+          <div class="est">
+            <span data-hi="अंदाज़न कीमत">Rough price</span>
+            <div class="big" id="est">—</div>
+            <p data-hi="इकाइयाँ लगभग हैं और जगह के हिसाब से बदलती हैं। हमेशा रिकॉर्ड में लिखी इकाई से मिलान कीजिए। भाव ₹5 लाख से ₹8 लाख प्रति मरला।">Units are approximate and vary by area. Always compare against the unit written in the record. Rates run from ₹5 lakh to ₹8 lakh per marla.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="enquire-sec">
+    <div class="wrap split">
+      <div class="rv">
+        <p class="kicker" data-hi="पूछताछ">Enquire</p>
+        <h2 data-hi="प्लॉट के बारे में हमसे सीधे पूछिए">Ask us about a plot</h2>
+        <ul class="checks">
+          <li><span data-hi="आप सीधे मालिक से बात करते हैं, कोई दलाल नहीं।">You talk to the owner. No broker, no commission.</span></li>
+          <li><span data-hi="हर प्लॉट की जमाबंदी, तत्मीमा और इंतकाल आपको पहले दिखाए जाते हैं।">The jamabandi, tatima and mutation for each plot are shown to you first.</span></li>
+          <li><span data-hi="मौका देखने और धारा 118 के कागज़ों में हमारी टीम मदद करती है।">Our team helps you visit the site and with Section 118 paperwork.</span></li>
+        </ul>
+      </div>
+
+      <form id="enquire" class="rv" style="--d:.08s" autocomplete="off" novalidate>
+        <label><span data-hi="आपका नाम">Your name</span><input id="f-name" type="text" placeholder="Name / नाम" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
+        <label><span data-hi="फ़ोन / व्हाट्सऐप">Phone / WhatsApp</span><input id="f-phone" type="tel" inputmode="tel" placeholder="98xxxxxxxx" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></label>
+        <label><span data-hi="उपयोग">Use</span><select id="f-use"></select></label>
+        <label><span data-hi="साइज़ (कनाल)">Size (kanal)</span><select id="f-size"></select></label>
+        <label class="full"><span data-hi="ऊना में गाँव / इलाका">Village / area in Una</span><input id="f-village" type="text" placeholder="Village / गाँव"></label>
+        <label class="full"><span data-hi="ज़मीन का ब्योरा">Land details</span><textarea id="f-msg" placeholder="Budget, when you want to buy, any questions / बजट, कब खरीदना है, कोई सवाल"></textarea></label>
+        <div class="preview"><div class="h" data-hi="संदेश का पूर्वावलोकन">Message preview</div><pre id="pv"></pre></div>
+        <div class="full out" id="out">
+          <div class="actions">
+            <button class="btn wa-btn" type="submit" data-hi="व्हाट्सऐप पर भेजें">Send on WhatsApp</button>
+            <button class="btn ghost" type="button" id="copy" data-hi="संदेश कॉपी करें">Copy message</button>
+          </div>
+        </div>
+        <p class="form-note" data-hi="भेजने पर आपका संदेश व्हाट्सऐप में खुलेगा। वहाँ 'Send' दबाने पर ही संदेश जाएगा।">Your message opens in WhatsApp. It is sent only when you press Send there.</p>
+        <p class="form-note" id="wa-alt" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="faq" class="band">
+    <div class="wrap faq-wrap">
+      <div class="rv">
+        <p class="kicker" data-hi="सवाल-जवाब">Questions</p>
+        <h2 style="font-weight:800;font-size:clamp(1.9rem,3.8vw,2.8rem);margin-top:8px" data-hi="अक्सर पूछे जाने वाले सवाल">Questions people ask first</h2>
+        <label class="faq-search"><span data-hi="सवाल खोजें">Search questions</span><input id="faq-q" type="search" data-ph-en="Try “Section 118” or “bigha”" data-ph-hi="जैसे “धारा 118” या “बीघा”"></label>
+      </div>
+      <div class="faq rv" style="--d:.08s" id="faq-list">
+        <details><summary data-hi="क्या बाहर का व्यक्ति हिमाचल में ज़मीन खरीद सकता है?">Can someone from outside Himachal buy land?</summary><p data-hi="कृषि भूमि पर बड़ी रोक है, और गैर-कृषक को राज्य सरकार की अनुमति चाहिए। नियम बदलते रहते हैं, इसलिए सौदे से पहले किसी स्थानीय वकील या राजस्व कार्यालय से पुष्टि कीजिए।">Restrictions on agricultural land are significant, and a non-agriculturist needs state government permission under Section 118. Rules change, so confirm with a local lawyer or the revenue office before committing.</p></details>
+        <details><summary data-hi="जमाबंदी क्या होती है?">What is a jamabandi?</summary><p data-hi="जमाबंदी गाँव की ज़मीन का अधिकार अभिलेख है। इसमें मालिक का नाम, खाता-खसरा नंबर और रकबा दर्ज रहता है।">It is the record of rights for land in a village. It lists the owner, the khata and khasra numbers, and the area held.</p></details>
+        <details><summary data-hi="क्या दाम में कमीशन जुड़ा है?">Is a commission added to the price?</summary><p data-hi="नहीं। आप सीधे मालिक से खरीदते हैं, इसलिए किसी दलाल का कमीशन नहीं जुड़ता।">No. You buy directly from the owner, so no broker commission is added.</p></details>
+        <details><summary data-hi="ज़मीन की नाप किस इकाई में होती है?">What units is land measured in?</summary><p data-hi="हिमाचल के रिकॉर्ड में आम तौर पर बीघा, बिस्वा और बिस्वांसी चलते हैं। कई जगह कनाल-मरला या वर्ग मीटर भी मिलते हैं। हमेशा रिकॉर्ड की इकाई के हिसाब से मिलान कीजिए।">Records in Himachal commonly use bigha, biswa and biswansi, and some places use kanal-marla or square metres. Always compare against the unit written in the record.</p></details>
+        <details><summary data-hi="कितने साइज़ के प्लॉट मिलते हैं?">What plot sizes are available?</summary><p data-hi="ऊना में 1 कनाल से 22 कनाल तक के प्लॉट, घर बनाने और उद्योग दोनों के लिए। ऊपर की सूची में उपयोग और साइज़ से छाँटिए, या हमें व्हाट्सऐप पर बताइए कि आपको क्या चाहिए।">Plots in Una from 1 kanal to 22 kanal, for both homes and industry. Filter the list above by use and size, or tell us on WhatsApp what you need.</p></details>
+        <p class="no-faq" id="no-faq" hidden data-hi="कोई सवाल नहीं मिला। हमें व्हाट्सऐप पर पूछिए।">No matching question. Ask us on WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:grid;gap:12px">
+      <a class="brand" href="#top"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19l6-9 3.5 5L15 9l7 10z" fill="#EEF6F0"/></svg></i>Jamabandi<span>.</span>Legal</a>
+      <p data-hi="सभी बिक्री अनुबंध हिमाचल प्रदेश के क्षेत्राधिकार के अधीन हैं।">All sale agreements are subject to the jurisdiction of Himachal Pradesh.</p>
+      <p data-hi="कॉपीराइट 2026, JISS Labs">Copyright 2026, JISS Labs</p>
+    </div>
+    <nav class="fnav" aria-label="Footer">
+      <a href="#plots" data-hi="प्लॉट">Plots</a>
+      <a href="#calc" data-hi="कैलकुलेटर">Calculator</a>
+      <a href="#enquire-sec" data-hi="पूछताछ">Enquire</a>
+      <a href="#faq" data-hi="सवाल">FAQ</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="fab">
+  <button class="top off" id="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  <a class="wa wa-link" href="#enquire" aria-label="WhatsApp us"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* Set your WhatsApp number here in international format, digits only (for example 919812345678). */
+const WA_NUMBER = "917070990777";
+
+let LANG = "en";
+/* Una rates, ₹ per marla, used by the calculator. */
+const RATES = [
+  {p:"Una plots, lowest rate",ph:"ऊना के प्लॉट, सबसे कम भाव",v:"₹ 5 lakh",lo:500000,hi:500000},
+  {p:"Una plots, full range",ph:"ऊना के प्लॉट, पूरी रेंज",v:"₹ 5 – 8 lakh",lo:500000,hi:800000},
+  {p:"Una plots, highest rate",ph:"ऊना के प्लॉट, सबसे ऊँचा भाव",v:"₹ 8 lakh",lo:800000,hi:800000}
+];
+/* Sample plot listings in Una. Replace with real plots: size in kanal, rate in ₹ per marla. */
+const PLOTS = [
+  {id:"u1",p:"Una town, near bypass",ph:"ऊना शहर, बाईपास के पास",use:"res",k:1,rate:800000,road:"On link road",rh:"लिंक रोड पर"},
+  {id:"u2",p:"Rakkar, Una",ph:"रक्कड़, ऊना",use:"res",k:2,rate:750000,road:"12 ft road",rh:"12 फ़ुट रास्ता"},
+  {id:"u3",p:"Amb",ph:"अंब",use:"res",k:3,rate:650000,road:"Near main road",rh:"मुख्य सड़क के पास"},
+  {id:"u4",p:"Haroli",ph:"हरोली",use:"res",k:5,rate:600000,road:"Village road",rh:"गाँव की सड़क"},
+  {id:"u5",p:"Bangana",ph:"बंगाणा",use:"res",k:10,rate:550000,road:"Link road",rh:"लिंक रोड"},
+  {id:"u6",p:"Gagret",ph:"गगरेट",use:"ind",k:6,rate:700000,road:"Highway access",rh:"हाईवे से जुड़ा"},
+  {id:"u7",p:"Tahliwal",ph:"टाहलीवाल",use:"ind",k:12,rate:600000,road:"Industrial area road",rh:"औद्योगिक क्षेत्र की सड़क"},
+  {id:"u8",p:"Mehatpur",ph:"मैहतपुर",use:"ind",k:16,rate:650000,road:"Near industrial area",rh:"औद्योगिक क्षेत्र के पास"},
+  {id:"u9",p:"Basal, Una",ph:"बसाल, ऊना",use:"ind",k:22,rate:500000,road:"Truck access",rh:"ट्रक जा सकता है"}
+];
+const USES = {res:["Residential","रिहायशी"],ind:["Industrial","औद्योगिक"]};
+/* Approximate square metres per unit, as commonly used in Himachal. */
+const UNITS = [
+  {id:"marla",en:"Marla",hi:"मरला",m2:25.2929},
+  {id:"kanal",en:"Kanal",hi:"कनाल",m2:505.857},
+  {id:"biswa",en:"Biswa",hi:"बिस्वा",m2:40.4686},
+  {id:"bigha",en:"Bigha",hi:"बीघा",m2:809.371},
+  {id:"sqm",en:"Sq. metre",hi:"वर्ग मीटर",m2:1},
+  {id:"sqft",en:"Sq. foot",hi:"वर्ग फ़ुट",m2:0.092903}
+];
+const $ = id => document.getElementById(id);
+const t = (en, hi) => LANG === "hi" ? hi : en;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function money(n){
+  if (!isFinite(n) || n <= 0) return "—";
+  if (n >= 1e7) return "₹ " + (n/1e7).toFixed(n >= 1e8 ? 1 : 2) + t(" crore"," करोड़");
+  if (n >= 1e5) return "₹ " + (n/1e5).toFixed(n >= 1e6 ? 1 : 2) + t(" lakh"," लाख");
+  return "₹ " + Math.round(n).toLocaleString("en-IN");
+}
+function num(n){
+  if (!isFinite(n)) return "—";
+  return n >= 100 ? Math.round(n).toLocaleString("en-IN") : n.toLocaleString("en-IN",{maximumFractionDigits:2});
+}
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.setAttribute("data-lang", LANG);
+  document.documentElement.setAttribute("lang", LANG === "hi" ? "hi" : "en");
+  document.querySelectorAll("[data-hi]").forEach(n => {
+    if (!n.hasAttribute("data-en")) n.setAttribute("data-en", n.textContent);
+    n.textContent = LANG === "hi" ? n.getAttribute("data-hi") : n.getAttribute("data-en");
+  });
+  document.querySelectorAll("[data-ph-en]").forEach(n => { n.placeholder = n.getAttribute(LANG === "hi" ? "data-ph-hi" : "data-ph-en"); });
+  $("lang-en").setAttribute("aria-pressed", String(LANG === "en"));
+  $("lang-hi").setAttribute("aria-pressed", String(LANG === "hi"));
+  renderChips(); renderPlots(); renderFormSelects(); renderCalcSelects(); calc(); preview();
+}
+function setLang(l){ LANG = l; try{ localStorage.setItem("jl-lang", l); }catch(e){} applyLang(); }
+$("lang-en").addEventListener("click", () => setLang("en"));
+$("lang-hi").addEventListener("click", () => setLang("hi"));
+
+/* ---------- header, nav, menu ---------- */
+const hdr = $("hdr"), toTop = $("to-top");
+function onScroll(){
+  const y = scrollY;
+  hdr.classList.toggle("scrolled", y > 8);
+  toTop.classList.toggle("off", y < 700);
+  if (!reduce) document.querySelectorAll(".scene svg").forEach(s => { s.style.transform = "translateY(" + (y * +s.dataset.depth) + "px)"; });
+}
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+addEventListener("scroll", onScroll, {passive:true});
+toTop.addEventListener("click", () => scrollTo({top:0, behavior: reduce ? "auto" : "smooth"}));
+
+const menuBtn = $("menu-btn"), mnav = $("mnav");
+function setMenu(open){
+  mnav.hidden = !open;
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  $("menu-ic").setAttribute("d", open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16");
+}
+menuBtn.addEventListener("click", () => setMenu(mnav.hidden));
+mnav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !mnav.hidden){ setMenu(false); menuBtn.focus(); } });
+
+const navLinks = [...document.querySelectorAll(".nav a")];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  });
+}, {rootMargin:"-45% 0px -50% 0px"});
+["why","how","plots","calc","enquire-sec","faq"].forEach(id => spy.observe($(id)));
+
+/* ---------- hero scene trees ---------- */
+{
+  let g = "";
+  for (let i = 0; i < 46; i++){
+    const x = (i * 31.3 + (i % 5) * 7) % 1440, s = 0.7 + ((i * 37) % 10) / 14;
+    const base = 330 + Math.sin(x / 120) * 18 + (i % 3) * 8, h = 46 * s, w = 16 * s;
+    g += `<path d="M${x} ${base - h} L${x + w} ${base - h * 0.45} L${x + w * 0.55} ${base - h * 0.45} L${x + w * 1.2} ${base} L${x - w * 1.2} ${base} L${x - w * 0.55} ${base - h * 0.45} L${x - w} ${base - h * 0.45}Z"/>`;
+  }
+  $("trees").innerHTML = g;
+}
+
+/* ---------- reveal on scroll ---------- */
+const rv = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); rv.unobserve(en.target); } });
+}, {threshold:0.12});
+document.querySelectorAll(".rv").forEach(el => rv.observe(el));
+
+/* ---------- record card: verify animation ---------- */
+{
+  const card = $("record");
+  const items = [...card.querySelectorAll(".row,.pill")];
+  items.forEach((el, i) => { el.style.transitionDelay = (0.35 + i * 0.16) + "s"; });
+  setTimeout(() => card.classList.add("live"), 60);
+  setTimeout(() => card.classList.add("done"), 400 + items.length * 160 + 400);
+}
+
+/* ---------- steps progress ---------- */
+{
+  const steps = $("steps"), lis = [...steps.children];
+  const stepObs = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("on"); });
+    const n = lis.filter(li => li.classList.contains("on")).length;
+    steps.style.setProperty("--p", n <= 1 ? 0 : (n - 1) / (lis.length - 1));
+  }, {rootMargin:"0px 0px -35% 0px"});
+  lis.forEach(li => stepObs.observe(li));
+}
+
+/* ---------- plots ---------- */
+let filter = "all";
+try { filter = localStorage.getItem("jl-use") || "all"; } catch(e){}
+const KANAL_M2 = 505.857, SQFT = 0.092903;
+function renderChips(){
+  const opts = [["all", t("All plots","सभी प्लॉट")], ["res", t(...USES.res)], ["ind", t(...USES.ind)]];
+  if (!opts.some(o => o[0] === filter)) filter = "all";
+  $("chips").innerHTML = opts.map(([v, l]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${v === filter}">${esc(l)} <span style="opacity:.6">${PLOTS.filter(x => v === "all" || x.use === v).length}</span></button>`).join("");
+}
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  filter = b.dataset.v;
+  try { localStorage.setItem("jl-use", filter); } catch(err){}
+  renderChips(); renderPlots();
+});
+$("sort").addEventListener("change", renderPlots);
+$("size-max").addEventListener("input", renderPlots);
+
+function shape(seed, ind){
+  const pts = [[20 + seed % 15, 18], [180 - seed % 20, 12 + seed % 10], [190, 80 - seed % 12], [14 + seed % 9, 84]];
+  return `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="var(--line)" stroke-width="1" fill="none"><path d="M0 30h300M0 64h300M120 0v96M240 0v96"/></g><path d="M230 0 Q210 50 260 96" stroke="var(--line)" stroke-width="8" fill="none"/><polygon points="${pts.map(p => p.join(",")).join(" ")}" transform="translate(60 0)" fill="${ind ? "var(--warn-bg)" : "var(--ok-bg)"}" stroke="${ind ? "var(--warn)" : "var(--ok)"}" stroke-width="2" stroke-dasharray="6 4"/></svg>`;
+}
+function renderPlots(){
+  const max = +$("size-max").value, s = $("sort").value;
+  $("size-lbl").textContent = max >= 22 ? t("1 – 22 kanal","1 – 22 कनाल") : t("up to " + max + " kanal", max + " कनाल तक");
+  let rows = PLOTS.filter(x => (filter === "all" || x.use === filter) && x.k <= max);
+  rows.sort(s === "large" ? (a, b) => b.k - a.k : s === "price" ? (a, b) => a.rate - b.rate : (a, b) => a.k - b.k);
+  $("count").textContent = t(rows.length + " of " + PLOTS.length + " plots", PLOTS.length + " में से " + rows.length + " प्लॉट");
+  $("plots-body").innerHTML = rows.length ? rows.map((x, i) => `<article class="plot${x.use === "ind" ? " ind" : ""}" style="animation-delay:${i * 0.04}s">
+      <div class="map">${shape(i * 7 + x.k, x.use === "ind")}<span class="use">${esc(t(...USES[x.use]))}</span></div>
+      <div class="body">
+        <div><h3>${esc(t(x.p, x.ph))}</h3><p class="loc">${esc(t("Una district","ज़िला ऊना"))} · ${esc(t(x.road, x.rh))}</p></div>
+        <div class="size">${x.k} ${esc(t("kanal","कनाल"))}<small>${x.k * 20} ${esc(t("marla","मरला"))} · ${num(x.k * KANAL_M2 / SQFT)} ${esc(t("sq ft","वर्ग फ़ुट"))}</small></div>
+        <dl><div><dt>${esc(t("Rate per marla","भाव प्रति मरला"))}</dt><dd>${money(x.rate)}</dd></div><div><dt>${esc(t("Plot total","कुल कीमत"))}</dt><dd>${money(x.rate * x.k * 20)}</dd></div></dl>
+        <button type="button" class="btn sm" data-enq="${x.id}">${esc(t("Enquire about this plot","इस प्लॉट के बारे में पूछें"))}</button>
+      </div></article>`).join("")
+    : `<p class="empty">${esc(t("No plots match. Try a larger size, or tell us on WhatsApp what you need.","कोई प्लॉट नहीं मिला। बड़ा साइज़ चुनिए, या व्हाट्सऐप पर बताइए कि क्या चाहिए।"))}</p>`;
+}
+$("plots-body").addEventListener("click", e => {
+  const b = e.target.closest("[data-enq]"); if (!b) return;
+  const x = PLOTS.find(p => p.id === b.dataset.enq);
+  $("f-use").value = x.use; $("f-size").value = String(x.k);
+  $("f-village").value = x.p;
+  $("f-msg").value = "Interested in the " + x.k + " kanal " + USES[x.use][0].toLowerCase() + " plot at " + x.p + " (listed at " + money(x.rate) + " per marla).";
+  preview();
+  $("enquire").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"});
+  setTimeout(() => $("f-name").focus({preventScroll:true}), reduce ? 0 : 500);
+  toast(t("Plot added to your enquiry","प्लॉट आपकी पूछताछ में जुड़ गया"));
+});
+addEventListener("claude:export", e => e.detail.setRows("#plots-body", PLOTS.map(x => ({Place:x.p, Use:USES[x.use][0], "Size (kanal)":x.k, "Rate per marla":money(x.rate), Road:x.road}))));
+
+/* ---------- calculator ---------- */
+function renderCalcSelects(){
+  const u = $("c-unit"), cu = u.value || "kanal";
+  u.innerHTML = UNITS.map(x => `<option value="${x.id}">${esc(t(x.en, x.hi))}</option>`).join("");
+  u.value = cu;
+  const p = $("c-place"), cp = p.value || RATES[1].p;
+  p.innerHTML = RATES.map(r => `<option value="${esc(r.p)}">${esc(t(r.p, r.ph))} · ${esc(r.v)}</option>`).join("");
+  p.value = cp;
+}
+function calc(){
+  const a = parseFloat($("c-area").value);
+  const unit = UNITS.find(x => x.id === $("c-unit").value) || UNITS[0];
+  const m2 = a > 0 ? a * unit.m2 : NaN;
+  $("conv").innerHTML = UNITS.filter(x => x.id !== unit.id).map(x => `<div><b>${num(m2 / x.m2)}</b><span>${esc(t(x.en, x.hi))}</span></div>`).join("");
+  const r = RATES.find(x => x.p === $("c-place").value);
+  const marla = m2 / 25.2929;
+  $("est").textContent = r && marla > 0 ? money(marla * r.lo) + " – " + money(marla * r.hi) : "—";
+}
+["c-area","c-unit","c-place"].forEach(id => $(id).addEventListener("input", calc));
+
+/* ---------- form ---------- */
+function renderFormSelects(){
+  const u = $("f-use"), cu = u.value || "res";
+  u.innerHTML = Object.entries(USES).map(([k, v]) => `<option value="${k}">${esc(t(...v))}</option>`).join("");
+  u.value = cu;
+  const z = $("f-size"), cz = z.value || "any";
+  let o = `<option value="any">${esc(t("Not sure yet","अभी तय नहीं"))}</option>`;
+  for (let k = 1; k <= 22; k++) o += `<option value="${k}">${k} ${esc(t("kanal","कनाल"))}</option>`;
+  z.innerHTML = o; z.value = cz;
+}
+function message(){
+  const name = $("f-name").value.trim(), phone = $("f-phone").value.trim();
+  const use = USES[$("f-use").value] || USES.res, size = $("f-size").value, vill = $("f-village").value.trim(), msg = $("f-msg").value.trim();
+  return "I want to buy a plot in Una, Himachal." +
+    "\nName: " + name + "\nPhone: " + phone + "\nUse: " + use[0] + "\nSize: " + (size === "any" ? "Not sure yet" : size + " kanal") + (vill ? "\nVillage/area: " + vill : "") + (msg ? "\nDetails: " + msg : "");
+}
+function preview(){ $("pv").textContent = message(); }
+$("enquire").addEventListener("input", preview);
+$("enquire").addEventListener("change", preview);
+
+function check(){
+  let ok = true;
+  const name = $("f-name"), phone = $("f-phone");
+  const nErr = name.value.trim() ? "" : t("Please enter your name.","कृपया अपना नाम लिखिए।");
+  const digits = phone.value.replace(/\D/g, "");
+  const pErr = digits.length >= 10 ? "" : t("Enter a 10-digit phone number.","10 अंकों का फ़ोन नंबर लिखिए।");
+  [[name, nErr, "e-name"], [phone, pErr, "e-phone"]].forEach(([el, msg, id]) => {
+    $(id).textContent = msg; el.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (msg && ok){ el.focus(); ok = false; }
+  });
+  return ok;
+}
+["f-name","f-phone"].forEach(id => $(id).addEventListener("blur", () => { if ($(id).getAttribute("aria-invalid") === "true") check(); }));
+
+const waHref = text => WA_NUMBER ? "https://wa.me/" + WA_NUMBER + (text ? "?text=" + encodeURIComponent(text) : "") : "";
+$("enquire").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!check()) return;
+  const link = waHref(message());
+  const a = document.createElement("a");
+  a.href = link; a.target = "_blank"; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  const alt = $("wa-alt");
+  alt.hidden = false;
+  alt.textContent = t("If WhatsApp did not open, message us at +" + WA_NUMBER + " or use Copy message.", "अगर व्हाट्सऐप नहीं खुला, तो +" + WA_NUMBER + " पर संदेश भेजें या संदेश कॉपी करें।");
+  toast(t("Opening WhatsApp…","व्हाट्सऐप खुल रहा है…"));
+});
+$("copy").addEventListener("click", () => {
+  try {
+    navigator.clipboard.writeText(message()).then(() => toast(t("Message copied","संदेश कॉपी हो गया")), () => toast(t("Select the preview text and copy it","पूर्वावलोकन का पाठ चुनकर कॉपी करें")));
+  } catch(err){ toast(t("Select the preview text and copy it","पूर्वावलोकन का पाठ चुनकर कॉपी करें")); }
+});
+document.querySelectorAll(".wa-link").forEach(a => { if (WA_NUMBER){ a.href = waHref(""); a.target = "_blank"; a.rel = "noopener"; } });
+
+let tt;
+function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2400); }
+
+/* ---------- faq search + single-open ---------- */
+const faqs = [...document.querySelectorAll("#faq-list details")];
+$("faq-q").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  let shown = 0;
+  faqs.forEach(d => {
+    const txt = [d.textContent, ...[...d.querySelectorAll("[data-en],[data-hi]")].flatMap(n => [n.getAttribute("data-en") || "", n.getAttribute("data-hi") || ""])].join(" ").toLowerCase();
+    const hit = !q || txt.includes(q);
+    d.hidden = !hit; if (hit) shown++;
+    if (q && hit) d.open = true;
+  });
+  $("no-faq").hidden = shown > 0;
+});
+faqs.forEach(d => d.addEventListener("toggle", () => { if (d.open && !$("faq-q").value) faqs.forEach(o => { if (o !== d) o.open = false; }); }));
+
+/* ---------- boot ---------- */
+try { if (localStorage.getItem("jl-lang") === "hi") LANG = "hi"; } catch(e){}
+applyLang();
+onScroll();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
