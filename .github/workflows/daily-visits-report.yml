@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 env:
   END_DATE: "2027-12-20"   # stop sending after this date (one year)
@@ -56,3 +57,11 @@ jobs:
           subject: "Jamabandi.Legal visits ${{ steps.rep.outputs.day }}: ${{ steps.rep.outputs.visitors }} visitors"
           body: file://visits-report.md
           attachments: visits-report.md
+
+      # GitHub pauses scheduled workflows after 60 days without repo activity.
+      # Re-enabling this workflow each run keeps the year of daily reports going.
+      - name: Keep schedule alive
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily-visits-report.yml/enable" || true
