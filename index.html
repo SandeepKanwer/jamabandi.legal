@@ -420,22 +420,21 @@ footer .brand i{background:rgb(255 255 255/.12)}
       <div class="sec-head rv">
         <p class="kicker" data-hi="ऊना में उपलब्ध ज़मीन">Land available in Una</p>
         <h2 data-hi="1 से 22 कनाल तक, घर या उद्योग के लिए">Plots from 1 to 22 kanal, for homes or industry</h2>
-        <p data-hi="उपयोग और साइज़ चुनिए। किसी प्लॉट पर 'पूछताछ करें' दबाइए, फ़ॉर्म अपने आप भर जाएगा।">Pick a use and a size. Press Enquire on a plot and the form fills itself in.</p>
+        <p data-hi="साइज़ चुनिए। किसी प्लॉट पर 'पूछें' दबाइए, फ़ॉर्म अपने आप भर जाएगा।">Pick a size. Press Enquire on a plot and the form fills itself in.</p>
       </div>
       <div class="toolbar rv">
-        <div class="chips" id="chips" role="group" aria-label="Filter by use"></div>
+        <div class="chips" id="chips" role="group" aria-label="Filter by use" hidden></div>
         <div class="tools">
           <label class="size-f"><span><span data-hi="साइज़">Size</span>: <b id="size-lbl"></b></span><input id="size-max" type="range" min="1" max="22" step="1" value="22" aria-label="Largest plot size in kanal"></label>
           <label style="flex-direction:row;align-items:center;gap:10px"><span data-hi="क्रम">Sort</span>
             <select class="sort" id="sort">
               <option value="small" data-hi="छोटे प्लॉट पहले">Smallest first</option>
               <option value="large" data-hi="बड़े प्लॉट पहले">Largest first</option>
-              <option value="price" data-hi="कम भाव पहले">Lowest rate first</option>
-            </select>
+                          </select>
           </label>
         </div>
       </div>
-      <p class="plots-cap rv"><span class="tag-sample" data-hi="नमूना">Sample</span> <span data-hi="भाव ₹5 लाख से ₹8 लाख प्रति मरला। नीचे के प्लॉट नमूना हैं, असली प्लॉट आने पर बदले जाएँगे।">Rates run from ₹5 lakh to ₹8 lakh per marla. The plots below are samples until the real ones are added.</span> <b id="count"></b></p>
+      <p class="plots-cap rv"><span data-hi="भाव ₹5 लाख से ₹8 लाख प्रति मरला। हर प्लॉट रिहायशी या औद्योगिक उपयोग के लिए।">Rates run from ₹5 lakh to ₹8 lakh per marla. Every plot suits residential or industrial use.</span> <b id="count"></b></p>
       <div class="plots" id="plots-body" aria-live="polite"></div>
       <p class="tbl-note"><span data-hi="भाव सड़क, अनुमति और ज़मीन की किस्म के हिसाब से बदलते हैं। सरकारी सर्किल रेट यहाँ देखें:">Rates change with road access, permissions and land class. Check the official circle rate here:</span> <a href="http://admis.hp.nic.in/circlerate" target="_blank" rel="noopener" data-hi="एकीकृत भू-अभिलेख पोर्टल">Integrated Land Records portal</a></p>
     </div>
@@ -553,17 +552,12 @@ const RATES = [
   {p:"Una plots, full range",ph:"ऊना के प्लॉट, पूरी रेंज",v:"₹ 5 – 8 lakh",lo:500000,hi:800000},
   {p:"Una plots, highest rate",ph:"ऊना के प्लॉट, सबसे ऊँचा भाव",v:"₹ 8 lakh",lo:800000,hi:800000}
 ];
-/* Sample plot listings in Una. Replace with real plots: size in kanal, rate in ₹ per marla. */
+/* Plots in Una. Size in kanal; rates in ₹ per marla. Each plot suits residential or industrial use. */
 const PLOTS = [
-  {id:"u1",p:"Una town, near bypass",ph:"ऊना शहर, बाईपास के पास",use:"res",k:1,rate:800000,road:"On link road",rh:"लिंक रोड पर"},
-  {id:"u2",p:"Rakkar, Una",ph:"रक्कड़, ऊना",use:"res",k:2,rate:750000,road:"12 ft road",rh:"12 फ़ुट रास्ता"},
-  {id:"u3",p:"Amb",ph:"अंब",use:"res",k:3,rate:650000,road:"Near main road",rh:"मुख्य सड़क के पास"},
-  {id:"u4",p:"Haroli",ph:"हरोली",use:"res",k:5,rate:600000,road:"Village road",rh:"गाँव की सड़क"},
-  {id:"u5",p:"Bangana",ph:"बंगाणा",use:"res",k:10,rate:550000,road:"Link road",rh:"लिंक रोड"},
-  {id:"u6",p:"Gagret",ph:"गगरेट",use:"ind",k:6,rate:700000,road:"Highway access",rh:"हाईवे से जुड़ा"},
-  {id:"u7",p:"Tahliwal",ph:"टाहलीवाल",use:"ind",k:12,rate:600000,road:"Industrial area road",rh:"औद्योगिक क्षेत्र की सड़क"},
-  {id:"u8",p:"Mehatpur",ph:"मैहतपुर",use:"ind",k:16,rate:650000,road:"Near industrial area",rh:"औद्योगिक क्षेत्र के पास"},
-  {id:"u9",p:"Basal, Una",ph:"बसाल, ऊना",use:"ind",k:22,rate:500000,road:"Truck access",rh:"ट्रक जा सकता है"}
+  {id:"pgi",p:"Una, PGI Road",ph:"ऊना, पीजीआई रोड",k:20,lo:500000,hi:800000},
+  {id:"arn",p:"Arniala",ph:"अरनियाला",k:8,lo:500000,hi:800000},
+  {id:"arnu",p:"Arniala Upper",ph:"अरनियाला अपर",k:12,lo:500000,hi:800000},
+  {id:"sch",p:"Scholar Unified",ph:"स्कॉलर यूनिफ़ाइड",k:20,lo:500000,hi:800000}
 ];
 const USES = {res:["Residential","रिहायशी"],ind:["Industrial","औद्योगिक"]};
 /* Approximate square metres per unit, as commonly used in Himachal. */
@@ -682,7 +676,7 @@ const KANAL_M2 = 505.857, SQFT = 0.092903;
 function renderChips(){
   const opts = [["all", t("All plots","सभी प्लॉट")], ["res", t(...USES.res)], ["ind", t(...USES.ind)]];
   if (!opts.some(o => o[0] === filter)) filter = "all";
-  $("chips").innerHTML = opts.map(([v, l]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${v === filter}">${esc(l)} <span style="opacity:.6">${PLOTS.filter(x => v === "all" || x.use === v).length}</span></button>`).join("");
+  $("chips").innerHTML = opts.map(([v, l]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${v === filter}">${esc(l)} <span style="opacity:.6">${PLOTS.length}</span></button>`).join("");
 }
 $("chips").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
@@ -697,18 +691,23 @@ function shape(seed, ind){
   const pts = [[20 + seed % 15, 18], [180 - seed % 20, 12 + seed % 10], [190, 80 - seed % 12], [14 + seed % 9, 84]];
   return `<svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="var(--line)" stroke-width="1" fill="none"><path d="M0 30h300M0 64h300M120 0v96M240 0v96"/></g><path d="M230 0 Q210 50 260 96" stroke="var(--line)" stroke-width="8" fill="none"/><polygon points="${pts.map(p => p.join(",")).join(" ")}" transform="translate(60 0)" fill="${ind ? "var(--warn-bg)" : "var(--ok-bg)"}" stroke="${ind ? "var(--warn)" : "var(--ok)"}" stroke-width="2" stroke-dasharray="6 4"/></svg>`;
 }
+function rng(lo, hi){
+  const [d, en, hi_] = lo >= 1e7 ? [1e7, " crore", " करोड़"] : [1e5, " lakh", " लाख"];
+  const f = n => +(n / d).toFixed(2);
+  return "₹ " + f(lo) + " – " + f(hi) + t(en, hi_);
+}
 function renderPlots(){
   const max = +$("size-max").value, s = $("sort").value;
   $("size-lbl").textContent = max >= 22 ? t("1 – 22 kanal","1 – 22 कनाल") : t("up to " + max + " kanal", max + " कनाल तक");
-  let rows = PLOTS.filter(x => (filter === "all" || x.use === filter) && x.k <= max);
-  rows.sort(s === "large" ? (a, b) => b.k - a.k : s === "price" ? (a, b) => a.rate - b.rate : (a, b) => a.k - b.k);
+  let rows = PLOTS.filter(x => x.k <= max);
+  rows.sort(s === "large" ? (a, b) => b.k - a.k : (a, b) => a.k - b.k);
   $("count").textContent = t(rows.length + " of " + PLOTS.length + " plots", PLOTS.length + " में से " + rows.length + " प्लॉट");
-  $("plots-body").innerHTML = rows.length ? rows.map((x, i) => `<article class="plot${x.use === "ind" ? " ind" : ""}" style="animation-delay:${i * 0.04}s">
-      <div class="map">${shape(i * 7 + x.k, x.use === "ind")}<span class="use">${esc(t(...USES[x.use]))}</span></div>
+  $("plots-body").innerHTML = rows.length ? rows.map((x, i) => `<article class="plot" style="animation-delay:${i * 0.04}s">
+      <div class="map">${shape(i * 7 + x.k, false)}<span class="use">${esc(t("Residential or industrial","रिहायशी या औद्योगिक"))}</span></div>
       <div class="body">
-        <div><h3>${esc(t(x.p, x.ph))}</h3><p class="loc">${esc(t("Una district","ज़िला ऊना"))} · ${esc(t(x.road, x.rh))}</p></div>
+        <div><h3>${esc(t(x.p, x.ph))}</h3><p class="loc">${esc(t("Una district","ज़िला ऊना"))}</p></div>
         <div class="size">${x.k} ${esc(t("kanal","कनाल"))}<small>${x.k * 20} ${esc(t("marla","मरला"))} · ${num(x.k * KANAL_M2 / SQFT)} ${esc(t("sq ft","वर्ग फ़ुट"))}</small></div>
-        <dl><div><dt>${esc(t("Rate per marla","भाव प्रति मरला"))}</dt><dd>${money(x.rate)}</dd></div><div><dt>${esc(t("Plot total","कुल कीमत"))}</dt><dd>${money(x.rate * x.k * 20)}</dd></div></dl>
+        <dl><div><dt>${esc(t("Rate per marla","भाव प्रति मरला"))}</dt><dd>${rng(x.lo, x.hi)}</dd></div><div><dt>${esc(t("Plot total","कुल कीमत"))}</dt><dd>${rng(x.lo * x.k * 20, x.hi * x.k * 20)}</dd></div></dl>
         <button type="button" class="btn sm" data-enq="${x.id}">${esc(t("Enquire about this plot","इस प्लॉट के बारे में पूछें"))}</button>
       </div></article>`).join("")
     : `<p class="empty">${esc(t("No plots match. Try a larger size, or tell us on WhatsApp what you need.","कोई प्लॉट नहीं मिला। बड़ा साइज़ चुनिए, या व्हाट्सऐप पर बताइए कि क्या चाहिए।"))}</p>`;
@@ -716,15 +715,15 @@ function renderPlots(){
 $("plots-body").addEventListener("click", e => {
   const b = e.target.closest("[data-enq]"); if (!b) return;
   const x = PLOTS.find(p => p.id === b.dataset.enq);
-  $("f-use").value = x.use; $("f-size").value = String(x.k);
+  $("f-size").value = String(x.k);
   $("f-village").value = x.p;
-  $("f-msg").value = "Interested in the " + x.k + " kanal " + USES[x.use][0].toLowerCase() + " plot at " + x.p + " (listed at " + money(x.rate) + " per marla).";
+  $("f-msg").value = "Interested in the " + x.k + " kanal plot at " + x.p + ".";
   preview();
   $("enquire").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"});
   setTimeout(() => $("f-name").focus({preventScroll:true}), reduce ? 0 : 500);
   toast(t("Plot added to your enquiry","प्लॉट आपकी पूछताछ में जुड़ गया"));
 });
-addEventListener("claude:export", e => e.detail.setRows("#plots-body", PLOTS.map(x => ({Place:x.p, Use:USES[x.use][0], "Size (kanal)":x.k, "Rate per marla":money(x.rate), Road:x.road}))));
+addEventListener("claude:export", e => e.detail.setRows("#plots-body", PLOTS.map(x => ({Place:x.p, Use:"Residential or industrial", "Size (kanal)":x.k, "Rate per marla":"₹ 5 – 8 lakh"}))));
 
 /* ---------- calculator ---------- */
 function renderCalcSelects(){
