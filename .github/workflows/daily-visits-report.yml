@@ -1,0 +1,58 @@
+name: Daily visits report
+
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 9:00 AM India time, every day
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+env:
+  END_DATE: "2027-12-20"   # stop sending after this date (one year)
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check schedule and settings
+        id: gate
+        env:
+          GC_CODE: ${{ secrets.GOATCOUNTER_CODE }}
+          GC_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          MAIL_USER: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASS: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          if [ "$(date -u +%F)" \> "$END_DATE" ]; then echo "Past $END_DATE, not sending."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          for v in GC_CODE GC_TOKEN MAIL_USER MAIL_PASS MAIL_TO; do
+            if [ -z "${!v}" ]; then echo "::notice::Secret for $v is not set yet, skipping."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          done
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - name: Build report
+        id: rep
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GOATCOUNTER_CODE: ${{ secrets.GOATCOUNTER_CODE }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          OUT: visits-report.md
+        run: python3 scripts/visits_report.py
+
+      - name: Email report
+        if: steps.gate.outputs.run == 'true'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.MAIL_SERVER || 'smtp.gmail.com' }}
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          from: Jamabandi.Legal reports <${{ secrets.MAIL_USERNAME }}>
+          to: ${{ secrets.MAIL_TO }}
+          subject: "Jamabandi.Legal visits ${{ steps.rep.outputs.day }}: ${{ steps.rep.outputs.visitors }} visitors"
+          body: file://visits-report.md
+          attachments: visits-report.md

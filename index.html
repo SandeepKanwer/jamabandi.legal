@@ -553,6 +553,23 @@ footer .brand i{background:rgb(255 255 255/.12)}
 /* Set your WhatsApp number here in international format, digits only (for example 919812345678). */
 const WA_NUMBER = "917070990777";
 
+/* Visitor analytics (GoatCounter). Set your GoatCounter code, the part before .goatcounter.com.
+   Counts only run on the live site, never in previews or when opened as a file. */
+const GOATCOUNTER_CODE = "";
+const live = GOATCOUNTER_CODE && /github\.io$|jamabandi/i.test(location.hostname) && !/claude|usercontent/i.test(location.hostname);
+if (live){
+  const sc = document.createElement("script");
+  sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+  sc.dataset.goatcounter = "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count";
+  document.head.appendChild(sc);
+}
+/* Records what buyers look for: plot sizes, plots enquired about, enquiries sent. */
+function track(path, title){
+  if (!live) return;
+  try { window.goatcounter?.count?.({path: path, title: title || path, event: true}); } catch(e){}
+}
+const debounce = (fn, ms) => { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); }; };
+
 let LANG = "en";
 /* Una rates, ₹ per marla, used by the calculator. */
 const RATES = [
@@ -694,6 +711,7 @@ $("chips").addEventListener("click", e => {
 });
 $("sort").addEventListener("change", renderPlots);
 $("size-max").addEventListener("input", renderPlots);
+$("size-max").addEventListener("change", () => track("size-filter/up-to-" + $("size-max").value + "-kanal", "Size filter: up to " + $("size-max").value + " kanal"));
 
 function shape(seed, ind){
   const pts = [[20 + seed % 15, 18], [180 - seed % 20, 12 + seed % 10], [190, 80 - seed % 12], [14 + seed % 9, 84]];
@@ -729,6 +747,7 @@ $("plots-body").addEventListener("click", e => {
   preview();
   $("enquire").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"});
   setTimeout(() => $("f-name").focus({preventScroll:true}), reduce ? 0 : 500);
+  track("plot-enquire/" + x.id + "-" + x.k + "-kanal", "Enquire click: " + x.p + " (" + x.k + " kanal)");
   toast(t("Plot added to your enquiry","प्लॉट आपकी पूछताछ में जुड़ गया"));
 });
 addEventListener("claude:export", e => e.detail.setRows("#plots-body", PLOTS.map(x => ({Place:x.p, Use:"Residential or industrial", "Size (kanal)":x.k, "Rate per marla":"₹ 5 – 8 lakh"}))));
@@ -752,6 +771,13 @@ function calc(){
   $("est").textContent = r && marla > 0 ? money(marla * r.lo) + " – " + money(marla * r.hi) : "—";
 }
 ["c-area","c-unit","c-place"].forEach(id => $(id).addEventListener("input", calc));
+const trackCalc = debounce(() => {
+  const a = parseFloat($("c-area").value), u = UNITS.find(x => x.id === $("c-unit").value);
+  if (!(a > 0) || !u) return;
+  const k = Math.max(1, Math.round(a * u.m2 / 505.857));
+  track("calculator/" + k + "-kanal", "Calculator: about " + k + " kanal");
+}, 2500);
+["c-area","c-unit"].forEach(id => $(id).addEventListener("input", trackCalc));
 
 /* ---------- form ---------- */
 function renderFormSelects(){
@@ -798,6 +824,8 @@ $("enquire").addEventListener("submit", e => {
   const alt = $("wa-alt");
   alt.hidden = false;
   alt.textContent = t("If WhatsApp did not open, message us at +" + WA_NUMBER + " or use Copy message.", "अगर व्हाट्सऐप नहीं खुला, तो +" + WA_NUMBER + " पर संदेश भेजें या संदेश कॉपी करें।");
+  const sz = $("f-size").value, use = $("f-use").value;
+  track("enquiry-sent/" + (sz === "any" ? "size-not-sure" : sz + "-kanal") + "/" + use, "WhatsApp enquiry: " + (sz === "any" ? "size not sure" : sz + " kanal") + ", " + USES[use][0]);
   toast(t("Opening WhatsApp…","व्हाट्सऐप खुल रहा है…"));
 });
 $("copy").addEventListener("click", () => {
