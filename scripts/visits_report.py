@@ -4,10 +4,13 @@
 Env: GOATCOUNTER_CODE (the part before .goatcounter.com), GOATCOUNTER_TOKEN (API key),
 REPORT_TZ_OFFSET (hours, default 5.5 for India), OUT (output path, default report.md).
 """
-import json, os, sys, urllib.parse, urllib.request
+import json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 CODE = os.environ["GOATCOUNTER_CODE"].strip()
+# Accept the bare code, or a pasted URL / script tag such as https://jamabandi7.goatcounter.com/count
+m = re.search(r"([a-z0-9-]+)\.goatcounter\.com", CODE, re.I)
+CODE = (m.group(1) if m else CODE).strip().strip("/").lower()
 TOKEN = os.environ["GOATCOUNTER_TOKEN"].strip()
 OFFSET = timedelta(hours=float(os.environ.get("REPORT_TZ_OFFSET", "5.5")))
 OUT = os.environ.get("OUT", "report.md")
@@ -27,8 +30,12 @@ def window(d0, days=1):
 def get(path, **params):
     url = f"{BASE}{path}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        body = e.read()[:300].decode("utf-8", "replace")
+        sys.exit(f"GoatCounter API error {e.code} for {BASE}{path} (code length {len(CODE)}): {body}")
 
 
 def table(rows, head):
